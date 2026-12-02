@@ -185,3 +185,4 @@ section.tight{padding:72px 0}
 .form label.consent,.form label.check{font-family:var(--sans);letter-spacing:0;text-transform:none;color:var(--paper);font-size:15px;margin:18px 0 6px}
 .form label.check{font-size:16px;align-items:center}
 .final .form .consent-fine{color:var(--muted)}
+.post .thumb.img{background-image:linear-gradient(0deg,rgba(11,11,12,.94) 0%,rgba(11,11,12,.6) 42%,rgba(11,11,12,.08) 100%),var(--img);background-size:cover;background-position:center}
