@@ -1,4 +1,4 @@
-/* All-in-One Mortgage Calculator
+/* Offset Mortgage Calculator (formerly All-in-One)
    Compares three paths for the same household cash flow:
    A) current mortgage (and debts) as-is, B) current mortgage plus the same
    spare cash as prepayments, C) an all-in-one account where pay is deposited
@@ -163,10 +163,10 @@
     o.surplus = o.income - o.expenses - o.pay - debtPay;
     $('aio-surplus').textContent = money(o.surplus) + '/mo';
 
-    if (o.surplus < 0) warn.push('Your expenses and payments add up to more than your income. An all-in-one only works when more comes in than goes out each month.');
+    if (o.surplus < 0) warn.push('Your expenses and payments add up to more than your income. An offset mortgage only works when more comes in than goes out each month.');
     var A = traditional(o, false), B = traditional(o, true), C = allInOne(o);
     if (A.stuck) warn.push('One of your payments doesn\'t cover its interest, so that balance never goes down. Check the payment amounts.');
-    if (C.months === null) warn.push('At these numbers, the all-in-one balance doesn\'t get paid off within 50 years: your monthly spare cash is less than the interest. This strategy would not work for you without spending less.');
+    if (C.months === null) warn.push('At these numbers, the offset mortgage balance doesn\'t get paid off within 50 years: your monthly spare cash is less than the interest. This strategy would not work for you without spending less.');
 
     var start = o.bal + o.debts.reduce(function (s, d) { return s + d.bal; }, 0);
     $('aio-free').textContent = C.months === null ? 'Not paid off' : dur(C.months);
@@ -182,10 +182,10 @@
     $('aio-time-saved').textContent = timeSaved == null ? '—' : dur(Math.max(0, timeSaved)) + ' sooner';
     var close = Math.abs(vsB) < Math.max(5000, A.interest * 0.03);
     $('aio-vsb').innerHTML = C.months === null ? '' : close
-      ? 'Compared with putting the same spare cash into prepayments on your current mortgage every month, the result is about the same. The difference is that the all-in-one does it automatically: every dollar you don\'t spend goes against your mortgage the day it lands, with no prepayment limits, and stays available if you need it.'
+      ? 'Compared with putting the same spare cash into prepayments on your current mortgage every month, the result is about the same. The difference is that the offset mortgage does it automatically: every dollar you don\'t spend goes against your mortgage the day it lands, with no prepayment limits, and stays available if you need it.'
       : (vsB >= 0
-      ? 'Compared with putting the same spare cash into prepayments on your current mortgage, the all-in-one saves about <b>' + money(vsB) + '</b> more interest, from deposits working against the balance every day' + (o.debts.length ? ' and paying your other debts at a mortgage rate' : '') + '.'
-      : 'Honest result: at these numbers, prepaying your current mortgage comes out about <b>' + money(-vsB) + '</b> ahead, mostly because of the rate difference. An all-in-one may still make sense for flexibility, but let\'s talk through it.');
+      ? 'Compared with putting the same spare cash into prepayments on your current mortgage, the offset mortgage saves about <b>' + money(vsB) + '</b> more interest, from deposits working against the balance every day' + (o.debts.length ? ' and paying your other debts at a mortgage rate' : '') + '.'
+      : 'Honest result: at these numbers, prepaying your current mortgage comes out about <b>' + money(-vsB) + '</b> ahead, mostly because of the rate difference. An offset mortgage may still make sense for flexibility, but let\'s talk through it.');
     $('aio-warn').hidden = !warn.length; $('aio-warn').innerHTML = warn.join('<br><br>');
 
     $('aio-chart').innerHTML = chart([
@@ -197,7 +197,7 @@
     // carry a summary into the lead form
     $('x-aio').value = 'Balance ' + money(o.bal) + ' at ' + o.rate + '%, payment ' + money(o.pay) + '/mo; income ' + money(o.income) + '/mo, expenses ' + money(o.expenses) + '/mo (' + $('aio-freq').selectedOptions[0].text + ' pay); lump ' + money(o.lump) + '/yr; debts ' +
       (o.debts.length ? o.debts.map(function (d) { return d.name + ' ' + money(d.bal) + ' @' + d.rate + '%'; }).join(', ') : 'none') +
-      '. Results: as-is ' + dur(A.months) + ' / ' + money(A.interest) + '; prepay ' + dur(B.months) + ' / ' + money(B.interest) + '; all-in-one at ' + o.arate + '% ' + dur(C.months) + ' / ' + money(C.interest) + ' + ' + money(C.fees) + ' fees.';
+      '. Results: as-is ' + dur(A.months) + ' / ' + money(A.interest) + '; prepay ' + dur(B.months) + ' / ' + money(B.interest) + '; offset at ' + o.arate + '% ' + dur(C.months) + ' / ' + money(C.interest) + ' + ' + money(C.fees) + ' fees.';
   }
 
   form.addEventListener('input', function (e) { if (e.target.classList.contains('m') && !e.target.classList.contains('exp-h')) fmtInput(e.target); run(); });

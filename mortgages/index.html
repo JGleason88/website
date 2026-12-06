@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mortgage Rates &amp; Calculators | Purchase, Refinance, All-in-One | Joshua Gleason</title>
-<meta name="description" content="This week's mortgage rates, the market live from the Bank of Canada, and purchase, refinance and All-in-One mortgage calculators from Joshua Gleason, Mortgage Agent Level 2.">
+<title>Mortgage Rates &amp; Calculators | Purchase, Refinance, Offset Mortgage | Joshua Gleason</title>
+<meta name="description" content="This week's mortgage rates, the market live from the Bank of Canada, and purchase, refinance and offset mortgage calculators from Joshua Gleason, Mortgage Agent Level 2.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
       <div class="tools">
         <a class="tool" href="#purchase"><span class="num">01</span><h3>Purchase calculator</h3><p>Your payment, mortgage insurance and the stress test.</p><span class="go">Calculate →</span></a>
         <a class="tool" href="#refinance"><span class="num">02</span><h3>Refinance calculator</h3><p>Roll your debts into one payment and see the savings.</p><span class="go">Calculate →</span></a>
-        <a class="tool hot" href="#all-in-one"><span class="num">03</span><h3>All-in-One calculator</h3><p>The mortgage strategy that could save you thousands in interest.</p><span class="go">See my savings →</span></a>
+        <a class="tool hot" href="#offset"><span class="num">03</span><h3>Offset mortgage calculator</h3><p>The mortgage strategy that could save you thousands in interest.</p><span class="go">See my savings →</span></a>
         <a class="tool" href="/buy/#pre-approval"><span class="num">04</span><h3>Get pre-approved now</h3><p>Start your secure application in minutes.</p><span class="go">Start my application →</span></a>
       </div>
     </div>
@@ -174,10 +174,11 @@
       <p class="disclose">For illustration only. Today's path assumes you keep making your current payments until each debt is paid off; debts are compounded monthly and mortgages semi-annually. "Total interest" compares interest until everything is paid off on today's path against the full new amortization, so stretching debt over a longer period can cost more over time even when the monthly payment drops. Refinances are generally limited to 80% of your home's value and require qualifying, including the stress test. Prepayment penalties vary by lender and can be much higher than shown on fixed-rate mortgages. Excludes property tax and other housing costs. Contact Joshua Gleason, Mortgage Agent Level 2 (M19002343), DLC Yellow Brick Mortgages (FSRA Brokerage Lic. #13854), for real numbers.</p>
     </section>
 
-    <section class="sec" id="all-in-one">
-      <div class="kicker">All-in-One Mortgage Calculator</div>
+    <span id="all-in-one" aria-hidden="true" style="display:block;scroll-margin-top:var(--head)"></span>
+    <section class="sec" id="offset">
+      <div class="kicker">Offset Mortgage Calculator</div>
       <h2>Pay it off years sooner, <em>save thousands.</em></h2>
-      <p class="lede">An all-in-one mortgage works like a giant chequing account: your whole paycheque goes against the balance the day it lands, and interest is charged daily on what's left. See how much faster you'd be mortgage-free, compared with your current mortgage.</p>
+      <p class="lede">An offset mortgage (sometimes called an all-in-one) works like a giant chequing account: your whole paycheque goes against the balance the day it lands, and interest is charged daily on what's left. See how much faster you'd be mortgage-free, compared with your current mortgage.</p>
       <form class="calc aio" id="aio" novalidate>
         <div class="inputs">
           <h3 class="rf-step">1 · Your current mortgage</h3>
@@ -220,20 +221,20 @@
           <h3 class="rf-step">3 · Other debts (optional)</h3>
           <label class="checks" style="display:flex"><span style="display:flex;align-items:center;gap:10px;color:var(--paper);font-size:16px;cursor:pointer"><input type="checkbox" id="aio-consol" style="width:22px;height:22px;accent-color:var(--paper)"> Consolidate my car loans, lines of credit and credit cards</span></label>
           <div id="aio-debt-box" hidden>
-            <p class="hint" style="margin:6px 0 14px">Rolling high-interest debt into the all-in-one at a mortgage rate makes the strategy work harder and increases your savings.</p>
+            <p class="hint" style="margin:6px 0 14px">Rolling high-interest debt into the offset mortgage at a mortgage rate makes the strategy work harder and increases your savings.</p>
             <div class="debts" id="aio-debts"></div>
             <button type="button" class="btn ghost add" id="aio-add">+ Add a debt</button>
           </div>
 
-          <h3 class="rf-step">4 · The all-in-one</h3>
+          <h3 class="rf-step">4 · The offset mortgage</h3>
           <div class="f two">
-            <div><label for="aio-arate">All-in-one rate</label><div class="money pct"><input id="aio-arate" inputmode="decimal" value="4.95"><span>%</span></div><div class="hint">Estimated rate. Usually variable.</div></div>
+            <div><label for="aio-arate">Offset mortgage rate</label><div class="money pct"><input id="aio-arate" inputmode="decimal" value="4.95"><span>%</span></div><div class="hint">Estimated rate. Usually variable.</div></div>
             <div><label for="aio-fee">Monthly account fee</label><div class="money"><span>$</span><input id="aio-fee" inputmode="decimal" value="16.95"></div><div class="hint">Typical fee; includes unlimited banking</div></div>
           </div>
         </div>
 
         <div class="out" id="aio-out" aria-live="polite">
-          <div class="big"><div class="l">Mortgage-free with an all-in-one</div><div class="v" id="aio-free">—</div><div class="sub2" id="aio-free-sub"></div></div>
+          <div class="big"><div class="l">Mortgage-free with an offset mortgage</div><div class="v" id="aio-free">—</div><div class="sub2" id="aio-free-sub"></div></div>
           <div class="warn" id="aio-warn" hidden></div>
           <div class="savebar">
             <div><div class="l">Interest saved</div><div class="n" id="aio-saved">$0</div><div class="s">vs your current plan, after fees</div></div>
@@ -244,7 +245,7 @@
             <tbody>
               <tr><td><i class="sw" style="background:#8b8b92"></i>Current plan, as-is</td><td id="a-time">—</td><td id="a-int">$0</td></tr>
               <tr><td><i class="sw dash"></i>Current plan + prepaying your spare cash</td><td id="b-time">—</td><td id="b-int">$0</td></tr>
-              <tr class="hot"><td><i class="sw" style="background:#ff211a"></i>All-in-One<div class="s" id="c-fees"></div></td><td id="c-time">—</td><td id="c-int">$0</td></tr>
+              <tr class="hot"><td><i class="sw" style="background:#ff211a"></i>Offset mortgage<div class="s" id="c-fees"></div></td><td id="c-time">—</td><td id="c-int">$0</td></tr>
             </tbody>
           </table>
           <p class="vsb" id="aio-vsb"></p>
@@ -263,7 +264,7 @@
             <li><span><strong>You need to qualify,</strong> including the stress test, and have enough equity in your home.</span></li>
             <li><span><strong>It rewards discipline.</strong> Your full borrowing limit is always available, which is great for emergencies and risky if spending creeps up.</span></li>
           </ul>
-          <p class="disclose">For illustration only. The current plan uses your payment with semi-annual compounding, and your other debts at their own rates and payments. "Prepaying" puts your monthly spare cash, freed-up debt payments and lump sums against your current mortgage, limited to an assumed 20% of the starting balance per year. The all-in-one deposits your pay on each payday, spends your expenses evenly through the month, charges interest daily on the balance at the rate shown and posts it monthly, and adds the monthly fee; your rate is assumed not to change. Excludes penalties to break your current mortgage, legal and appraisal costs, and any changes to your income or spending. Not a commitment to lend; requires approval. Joshua Gleason, Mortgage Agent Level 2 (M19002343), DLC Yellow Brick Mortgages (FSRA Brokerage Lic. #13854).</p>
+          <p class="disclose">For illustration only. The current plan uses your payment with semi-annual compounding, and your other debts at their own rates and payments. "Prepaying" puts your monthly spare cash, freed-up debt payments and lump sums against your current mortgage, limited to an assumed 20% of the starting balance per year. The offset mortgage deposits your pay on each payday, spends your expenses evenly through the month, charges interest daily on the balance at the rate shown and posts it monthly, and adds the monthly fee; your rate is assumed not to change. Excludes penalties to break your current mortgage, legal and appraisal costs, and any changes to your income or spending. Not a commitment to lend; requires approval. Joshua Gleason, Mortgage Agent Level 2 (M19002343), DLC Yellow Brick Mortgages (FSRA Brokerage Lic. #13854).</p>
         </div>
         <form class="form" id="aio-lead" name="all-in-one-analysis" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
           <input type="hidden" name="form-name" value="all-in-one-analysis">
@@ -293,7 +294,7 @@
       <div>
         <div class="kicker">Renewal &amp; mortgage review</div>
         <h2>Don't just <em>sign it.</em></h2>
-        <p>Your lender's renewal letter is an opening offer, not a final one. A 15-minute review tells you whether you're leaving money behind, and whether switching, refinancing or an all-in-one makes sense.</p>
+        <p>Your lender's renewal letter is an opening offer, not a final one. A 15-minute review tells you whether you're leaving money behind, and whether switching, refinancing or an offset mortgage makes sense.</p>
         <div class="photo-card bw" role="img" aria-label="Joshua Gleason reviewing a mortgage file" style="background-image:url(/img/joshua-desk-pen.jpg);aspect-ratio:4/3;margin-top:28px;background-position:center 30%"></div>
       </div>
       <form class="form" id="renewForm" name="renewal-review" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
@@ -345,7 +346,7 @@
         </div>
       </div>
       <div><h4>Buy &amp; sell</h4><ul><li><a href="/buy/">Buy a home</a></li><li><a href="/buy/#first-time">First-time buyers</a></li><li><a href="/buy/#power-of-sale">Power of sale list</a></li><li><a href="/sell/">Sell your home</a></li><li><a href="/sell/#value">What's my home worth?</a></li></ul></div>
-      <div><h4>Mortgages</h4><ul><li><a href="/mortgages/#rates">Today's rates</a></li><li><a href="/mortgages/#purchase">Purchase calculator</a></li><li><a href="/mortgages/#refinance">Refinance calculator</a></li><li><a href="/mortgages/#all-in-one">All-in-One calculator</a></li><li><a href="/buy/#pre-approval">Get pre-approved</a></li></ul></div>
+      <div><h4>Mortgages</h4><ul><li><a href="/mortgages/#rates">Today's rates</a></li><li><a href="/mortgages/#purchase">Purchase calculator</a></li><li><a href="/mortgages/#refinance">Refinance calculator</a></li><li><a href="/mortgages/#offset">Offset mortgage calculator</a></li><li><a href="/buy/#pre-approval">Get pre-approved</a></li></ul></div>
       <div><h4>More</h4><ul><li><a href="/intel/">Market Intel</a></li><li><a href="/sell/#market">Market map</a></li><li><a href="/about/">About Joshua</a></li><li><a href="https://calendar.app.google/Dbp5daUcAbNquavv6" target="_blank" rel="noopener">Book a call</a></li></ul></div>
     </div>
     <div class="legal">
