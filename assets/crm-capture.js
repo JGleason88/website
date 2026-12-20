@@ -11,7 +11,7 @@
     if (form === 'home-value') return 'Seller';
     if (form === 'pre-approval') return 'Buyer';
     if (form === 'power-of-sale-list') return f.looking_for === 'A home to live in' ? 'Buyer' : 'Investor';
-    if (form === 'all-in-one-analysis') return 'Mortgage';
+    if (form === 'all-in-one-analysis' || form === 'offset-numbers') return 'Mortgage';
     if (form === 'renewal-review') return 'Renewal';
     var s = f.service || '';
     if (/sell/i.test(s)) return 'Seller';
@@ -44,6 +44,7 @@
     if (p.form === 'power-of-sale-list') p.tags.push('POS list');
     if (norm.needs_financing) p.tags.push('Needs financing');
     if (p.form === 'all-in-one-analysis') p.tags.push('All-in-One');
+    if (p.form === 'offset-numbers') p.tags.push('OFFSET');
     if (norm.email_consent) {
       p.consent_email = true;
       var fine = form.querySelector('.consent-fine'), lbl = form.querySelector('.consent span');
