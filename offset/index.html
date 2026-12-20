@@ -24,8 +24,14 @@
 .form h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);margin:34px 0 4px;padding-top:22px;border-top:1px solid var(--line)}
 .form h4:first-of-type{margin-top:10px;padding-top:0;border-top:0}
 .form .hint{font-size:13px;color:var(--muted);margin-top:6px}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+.exp-grid label{margin-top:14px}
+.exp-total{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:16px 18px;background:var(--ink-000);border:1px solid var(--line)}
+.exp-total span{font-family:var(--mono);font-size:11px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.exp-total b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;color:var(--paper)}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-@media (max-width:860px){.opts,.of-wrap{grid-template-columns:1fr}.of-wrap{gap:40px;padding-top:64px;padding-bottom:64px}.three{grid-template-columns:1fr}}
+@media (max-width:860px){.exp-grid{grid-template-columns:1fr 1fr}.opts,.of-wrap{grid-template-columns:1fr}.of-wrap{gap:40px;padding-top:64px;padding-bottom:64px}.three{grid-template-columns:1fr}}
+@media (max-width:420px){.exp-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -112,14 +118,32 @@
       <h4>Your cash flow</h4>
       <div class="two">
         <div><label for="of-inc">Monthly take-home pay</label><input id="of-inc" name="monthly_take_home" inputmode="numeric" placeholder="$" required><div class="hint">Household, after tax</div></div>
-        <div><label for="of-exp">Monthly expenses</label><input id="of-exp" name="monthly_expenses" inputmode="numeric" placeholder="$" required><div class="hint">Everything except your mortgage</div></div>
-      </div>
-      <div class="two">
         <div><label for="of-freq">How often are you paid?</label><select id="of-freq" name="pay_frequency"><option value="">Choose…</option><option>Weekly</option><option>Every two weeks</option><option>Twice a month</option><option>Monthly</option><option>It varies</option></select></div>
-        <div><label for="of-lump">Yearly lump sums (optional)</label><input id="of-lump" name="yearly_lump_sums" inputmode="numeric" placeholder="Bonus, tax refund…"></div>
       </div>
+
+      <h4>Monthly expenses</h4>
+      <p class="sub" style="margin:4px 0 0">Everything except your mortgage payment. Rough monthly numbers are fine, and leave blank anything that doesn&#39;t apply.</p>
+      <div class="exp-grid">
+          <div><label for="ex-car_payment">Car payment(s)</label><input id="ex-car_payment" class="exp" name="exp_car_payment" inputmode="decimal" placeholder="$"></div>
+          <div><label for="ex-car_insurance">Car insurance</label><input id="ex-car_insurance" class="exp" name="exp_car_insurance" inputmode="decimal" placeholder="$"></div>
+          <div><label for="ex-home_insurance">Home insurance</label><input id="ex-home_insurance" class="exp" name="exp_home_insurance" inputmode="decimal" placeholder="$"></div>
+          <div><label for="ex-property_tax">Property tax</label><input id="ex-property_tax" class="exp" name="exp_property_tax" inputmode="decimal" placeholder="$"><div class="hint">If not in your mortgage payment</div></div>
+          <div><label for="ex-utilities">Utilities</label><input id="ex-utilities" class="exp" name="exp_utilities" inputmode="decimal" placeholder="$"><div class="hint">Hydro, heat, water</div></div>
+          <div><label for="ex-internet_phone">Internet &amp; phone</label><input id="ex-internet_phone" class="exp" name="exp_internet_phone" inputmode="decimal" placeholder="$"></div>
+          <div><label for="ex-groceries">Groceries</label><input id="ex-groceries" class="exp" name="exp_groceries" inputmode="decimal" placeholder="$"></div>
+          <div><label for="ex-gas_transit">Gas &amp; transportation</label><input id="ex-gas_transit" class="exp" name="exp_gas_transit" inputmode="decimal" placeholder="$"></div>
+          <div><label for="ex-childcare">Childcare</label><input id="ex-childcare" class="exp" name="exp_childcare" inputmode="decimal" placeholder="$"></div>
+          <div><label for="ex-entertainment">Entertainment &amp; dining out</label><input id="ex-entertainment" class="exp" name="exp_entertainment" inputmode="decimal" placeholder="$"></div>
+          <div><label for="ex-subscriptions">Subscriptions</label><input id="ex-subscriptions" class="exp" name="exp_subscriptions" inputmode="decimal" placeholder="$"><div class="hint">Streaming, gym, apps</div></div>
+          <div><label for="ex-other_expenses">Other</label><input id="ex-other_expenses" class="exp" name="exp_other_expenses" inputmode="decimal" placeholder="$"><div class="hint">Anything else monthly</div></div>
+      </div>
+      <div class="exp-total"><span>Total monthly expenses</span><b id="exp-total">$0</b></div>
+      <input type="hidden" name="monthly_expenses" id="of-exp">
+
+      <h4>Extras</h4>
+      <label for="of-lump">Yearly lump sums (optional)</label><input id="of-lump" name="yearly_lump_sums" inputmode="numeric" placeholder="Bonus, tax refund…">
       <label for="of-sav">Savings you could put toward it (optional)</label><input id="of-sav" name="savings_available" inputmode="numeric" placeholder="$">
-      <label for="of-debt">Other debts (optional)</label><textarea id="of-debt" name="other_debts" rows="3" placeholder="e.g. Car loan $18,000 at $450/mo, credit card $6,000"></textarea>
+      <label for="of-debt">Other debts (optional)</label><textarea id="of-debt" name="other_debts" rows="3" placeholder="Balances and payments, e.g. car loan $18,000 at $450/mo, credit card $6,000, line of credit $10,000"></textarea>
 
       <h4>Your goal</h4>
       <label for="of-goal">What matters most?</label>
@@ -171,6 +195,16 @@
 </footer>
 <!-- /@footer -->
 
+<script>
+(function(){
+  var f=document.getElementById('offsetForm'); if(!f) return;
+  var out=document.getElementById('exp-total'), hid=document.getElementById('of-exp');
+  function num(v){v=(v||'').replace(/[^0-9.]/g,'');return parseFloat(v)||0}
+  function sum(){var t=0;f.querySelectorAll('.exp').forEach(function(i){t+=num(i.value)});t=Math.round(t);out.textContent='$'+t.toLocaleString('en-CA');hid.value=t?String(t):''}
+  f.addEventListener('input',function(e){if(e.target.classList.contains('exp'))sum()});
+  f.addEventListener('submit',sum,true); sum();
+})();
+</script>
 <script src="/assets/site.js"></script>
 <script src="/crm/config.js"></script>
 <script src="/assets/crm-capture.js"></script>
